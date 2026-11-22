@@ -221,4 +221,4 @@ matches = [
 +++
 Season 22 opened on 17 August 2026 with a Round of 24 split into six dual-tournament groups. Defending champion Soma, Leta and Light entered at the Round of 16 on their Season 21 results. Flash, the Season 21 runner-up, withdrew with a wrist injury, and SnOw claimed his Round of 16 place through a wild-card qualifier.
 
-In the semifinals Rush beat Light 4–2, and Soulkey lost the first two games to Soma before winning four in a row, ending Soma's bid for a third consecutive title. Soulkey then beat Rush 4–3 in the final on 17 October 2026 at the Lotte World Ice Rink in Seoul. The two traded maps through six games before Soulkey took the decider on Attitude SE, giving him his fifth ASL title and his first since Season 19.
+In the semifinals Rush beat Light 4–2, and Soulkey lost the first two games to Soma before winning four in a row, ending Soma's bid for a third consecutive title. Soulkey then beat Rush 4–3 in the final on 17 October 2026 at the Lotte World Ice Rink in Seoul. The series was level at 3–3 after six games before Soulkey took the decider on Attitude SE, giving him his fifth ASL title and his first since Season 19.
