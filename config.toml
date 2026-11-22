@@ -10,7 +10,8 @@ compile_sass = false
 # comparison data read by /compare/ (static/js/compare.js); it is language-neutral.
 build_search_index = false
 generate_feeds = true
-feed_filenames = ["search.json", "compare.json"]
+# atom.xml (templates/atom.xml) is the news feed; it lists news articles only.
+feed_filenames = ["search.json", "compare.json", "atom.xml"]
 minify_html = true
 # Unit/building images are only read by resize_image (templates/partials/infobox.html,
 # templates/index.html), which publishes WebP copies under /processed_images/, so the
@@ -26,7 +27,7 @@ title = "broodwar.live"
 description = "스타크래프트: 브루드 워 e스포츠 커뮤니티 플랫폼."
 build_search_index = false
 generate_feeds = true
-feed_filenames = ["search.json"]
+feed_filenames = ["search.json", "atom.xml"]
 taxonomies = [{name = "race", feed = false}, {name = "matchup", feed = false}, {name = "tags", feed = false}]
 
 [[taxonomies]]

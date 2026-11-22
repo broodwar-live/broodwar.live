@@ -1,0 +1,27 @@
+{#- News feed, rendered through the feed mechanism as /atom.xml and /ko/atom.xml
+    (config.toml: feed_filenames). Only news articles are listed; reference pages
+    (players, wiki, tournaments) are not feed material. -#}
+{%- set nsec = get_section(path="news/_index.md", lang=lang) -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
+  <title>{{ config.title }} — {{ nsec.title }}</title>
+  <subtitle>{{ nsec.description }}</subtitle>
+  <link rel="self" type="application/atom+xml" href="{{ feed_url | safe }}"/>
+  <link rel="alternate" type="text/html" href="{{ nsec.permalink | safe }}"/>
+  <id>{{ feed_url | safe }}</id>
+  {%- set_global newest = "" -%}
+  {%- for page in nsec.pages %}{% if loop.first %}{% set_global newest = page.date %}{% endif %}{% endfor %}
+  <updated>{% if newest %}{{ newest | date(format="%Y-%m-%dT%H:%M:%SZ") }}{% else %}{{ now() | date(format="%Y-%m-%dT%H:%M:%SZ") }}{% endif %}</updated>
+  {%- for page in nsec.pages %}{% if loop.index <= 30 %}
+  <entry xml:lang="{{ lang }}">
+    <title>{{ page.title }}</title>
+    <published>{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}</published>
+    <updated>{% if page.updated %}{{ page.updated | date(format="%Y-%m-%dT%H:%M:%SZ") }}{% else %}{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}{% endif %}</updated>
+    <author><name>{% if page.authors | length > 0 %}{{ page.authors | first }}{% else %}{{ config.title }}{% endif %}</name></author>
+    <link rel="alternate" type="text/html" href="{{ page.permalink | safe }}"/>
+    <id>{{ page.permalink | safe }}</id>
+    <summary>{{ page.description | default(value="") }}</summary>
+    <content type="html" xml:base="{{ page.permalink | escape_xml | safe }}">{{ page.content }}</content>
+  </entry>
+  {%- endif %}{% endfor %}
+</feed>
