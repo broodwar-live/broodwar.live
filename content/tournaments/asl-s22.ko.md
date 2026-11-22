@@ -1,6 +1,6 @@
 +++
 title = "ASL 시즌 22"
-description = "아프리카TV 스타크래프트 리그 시즌 22 (2026) 진행 중: 지금까지의 조별 리그·본선 결과와 2026년 10월 17일 예정된 Rush 대 Soulkey 결승."
+description = "아프리카TV 스타크래프트 리그 시즌 22 (2026): Soulkey 선수가 결승에서 Rush 선수를 4:3으로 꺾고 우승."
 slug = "asl-s22"
 template = "tournaments/season.html"
 [extra]
@@ -9,17 +9,27 @@ series_name = "ASL"
 series_slug = "asl"
 season = 22
 year = 2026
-status = "live"
+status = "completed"
 prize_pool = "₩78,000,000"
+champion = "Soulkey"
+champion_slug = "soulkey"
+runner_up = "Rush"
+runner_up_slug = "rush"
+final_score = "4–3"
+final_date = "2026-10-17"
 semifinalists = [{ name = "Light", slug = "light" }, { name = "soma", slug = "soma" }]
 start_date = "2026-08-17"
-scheduled_final_date = "2026-10-17"
+end_date = "2026-10-17"
 maps = [{ name = "Aiolos" }, { name = "Attitude SE" }, { name = "Backrooms" }, { name = "Colorless Fate" }, { name = "KnockOut" }, { name = "Octagon SE" }, { name = "Odyssey RE" }]
 participants = [{ name = "soma", slug = "soma" }, { name = "Leta", slug = "leta" }, { name = "Light", slug = "light" }, { name = "SnOw", slug = "snow" }, { name = "Bisu", slug = "bisu" }, { name = "Mini", slug = "mini" }, { name = "Sharp", slug = "sharp" }, { name = "ggaemo", slug = "ggaemo" }, { name = "Calm", slug = "calm" }, { name = "JyJ", slug = "jyj" }, { name = "Larva", slug = "larva" }, { name = "herO", slug = "hero" }, { name = "Soulkey", slug = "soulkey" }, { name = "Action", slug = "action" }, { name = "Shinee" }, { name = "Rush", slug = "rush" }, { name = "Queen", slug = "zero" }, { name = "Best", slug = "best" }, { name = "sSak", slug = "ssak" }, { name = "Shuttle", slug = "shuttle" }, { name = "Speed", slug = "speed" }, { name = "Paralyze" }, { name = "Hm" }, { name = "Mong", slug = "mong" }, { name = "Organ" }, { name = "JD", slug = "jaedong" }, { name = "effOrt", slug = "effort" }, { name = "Shine", slug = "shine" }]
-sources = ["https://liquipedia.net/starcraft/ASL/22"]
-live_source = "https://liquipedia.net/starcraft/ASL/22"
-updated = "2026-10-11"
-verified = "2026-10-11"
+sources = ["https://liquipedia.net/starcraft/ASL/22", "https://en.wikipedia.org/wiki/ASL_(StarCraft)", "https://esportswatchguide.com/starcraft/events/asl-22/"]
+verified = "2026-11-22"
+[[extra.matches]]
+round = "Finals"
+player_a = "Soulkey"
+score_a = 4
+player_b = "Rush"
+score_b = 3
 [[extra.group_stages]]
 name = "24강"
 format = "듀얼 토너먼트 · 전 경기 단판"
@@ -206,9 +216,9 @@ matches = [
 round = "결승"
 best_of = 7
 matches = [
-  { a = "Rush", a_slug = "rush", b = "Soulkey", b_slug = "soulkey", date = "2026-10-17", upcoming = true },
+  { a = "Rush", a_slug = "rush", score_a = 3, b = "Soulkey", b_slug = "soulkey", score_b = 4, date = "2026-10-17" },
 ]
 +++
 시즌 22는 2026년 8월 17일, 여섯 개 조의 듀얼 토너먼트로 치른 24강으로 막을 올렸습니다. 디펜딩 챔피언 박상현(Soma)과 신상문(Leta), 이재호(Light)는 시즌 21 성적으로 16강에 직행했습니다. 시즌 21 준우승자 이영호(Flash)는 손목 부상으로 불참했고, 그 16강 자리는 와일드카드 예선을 통과한 장윤철(SnOw)이 차지했습니다.
 
-4강에서는 유영진(Rush)이 이재호를 4:2로 꺾었고, 김민철(Soulkey)은 박상현에게 먼저 두 세트를 내준 뒤 내리 네 세트를 따내 박상현의 3연속 우승 도전을 저지했습니다. 유영진과 김민철의 7전 4선승제 결승은 2026년 10월 17일 서울 롯데월드 아이스링크에서 열릴 예정입니다.
+4강에서는 유영진(Rush)이 이재호를 4:2로 꺾었고, 김민철(Soulkey)은 박상현에게 먼저 두 세트를 내준 뒤 내리 네 세트를 따내 박상현의 3연속 우승 도전을 저지했습니다. 이어 2026년 10월 17일 서울 롯데월드 아이스링크에서 열린 결승에서 김민철이 유영진을 4:3으로 꺾었습니다. 두 선수는 6세트까지 한 세트씩 주고받았고, 김민철이 마지막 7세트 Attitude SE를 따내 시즌 19 이후 처음이자 통산 다섯 번째 ASL 우승을 차지했습니다.
