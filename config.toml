@@ -51,9 +51,9 @@ anchors = "safe"
 insert_anchor_links = "heading"
 
 [extra]
-# The JSON API (api.broodwar.live) is not deployed yet. While this is false,
-# API-backed pages and widgets render a "coming soon" state and load no JS.
-api_enabled = false
+# The JSON API (api.broodwar.live). While this is false, API-backed pages
+# and widgets render a "coming soon" state and load no JS.
+api_enabled = true
 api_base_url = "https://api.broodwar.live"
 github_repo = "https://github.com/broodwar-live/broodwar.live"
 github_content_base = "https://github.com/broodwar-live/broodwar.live/edit/main/content"
