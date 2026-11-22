@@ -1,6 +1,6 @@
 +++
 title = "ASL Season 22"
-description = "AfreecaTV StarCraft League Season 22 (2026), in progress: group stage and playoff results so far, with the Rush vs Soulkey final scheduled for 17 October 2026."
+description = "AfreecaTV StarCraft League Season 22 (2026): Soulkey defeated Rush 4–3 in the final."
 slug = "asl-s22"
 template = "tournaments/season.html"
 [extra]
@@ -9,17 +9,27 @@ series_name = "ASL"
 series_slug = "asl"
 season = 22
 year = 2026
-status = "live"
+status = "completed"
 prize_pool = "₩78,000,000"
+champion = "Soulkey"
+champion_slug = "soulkey"
+runner_up = "Rush"
+runner_up_slug = "rush"
+final_score = "4–3"
+final_date = "2026-10-17"
 semifinalists = [{ name = "Light", slug = "light" }, { name = "soma", slug = "soma" }]
 start_date = "2026-08-17"
-scheduled_final_date = "2026-10-17"
+end_date = "2026-10-17"
 maps = [{ name = "Aiolos" }, { name = "Attitude SE" }, { name = "Backrooms" }, { name = "Colorless Fate" }, { name = "KnockOut" }, { name = "Octagon SE" }, { name = "Odyssey RE" }]
 participants = [{ name = "soma", slug = "soma" }, { name = "Leta", slug = "leta" }, { name = "Light", slug = "light" }, { name = "SnOw", slug = "snow" }, { name = "Bisu", slug = "bisu" }, { name = "Mini", slug = "mini" }, { name = "Sharp", slug = "sharp" }, { name = "ggaemo", slug = "ggaemo" }, { name = "Calm", slug = "calm" }, { name = "JyJ", slug = "jyj" }, { name = "Larva", slug = "larva" }, { name = "herO", slug = "hero" }, { name = "Soulkey", slug = "soulkey" }, { name = "Action", slug = "action" }, { name = "Shinee" }, { name = "Rush", slug = "rush" }, { name = "Queen", slug = "zero" }, { name = "Best", slug = "best" }, { name = "sSak", slug = "ssak" }, { name = "Shuttle", slug = "shuttle" }, { name = "Speed", slug = "speed" }, { name = "Paralyze" }, { name = "Hm" }, { name = "Mong", slug = "mong" }, { name = "Organ" }, { name = "JD", slug = "jaedong" }, { name = "effOrt", slug = "effort" }, { name = "Shine", slug = "shine" }]
-sources = ["https://liquipedia.net/starcraft/ASL/22"]
-live_source = "https://liquipedia.net/starcraft/ASL/22"
-updated = "2026-10-11"
-verified = "2026-10-11"
+sources = ["https://liquipedia.net/starcraft/ASL/22", "https://en.wikipedia.org/wiki/ASL_(StarCraft)", "https://esportswatchguide.com/starcraft/events/asl-22/"]
+verified = "2026-11-22"
+[[extra.matches]]
+round = "Finals"
+player_a = "Soulkey"
+score_a = 4
+player_b = "Rush"
+score_b = 3
 [[extra.group_stages]]
 name = "Round of 24"
 format = "Dual tournament · all matches Bo1"
@@ -206,9 +216,9 @@ matches = [
 round = "Finals"
 best_of = 7
 matches = [
-  { a = "Rush", a_slug = "rush", b = "Soulkey", b_slug = "soulkey", date = "2026-10-17", upcoming = true },
+  { a = "Rush", a_slug = "rush", score_a = 3, b = "Soulkey", b_slug = "soulkey", score_b = 4, date = "2026-10-17" },
 ]
 +++
 Season 22 opened on 17 August 2026 with a Round of 24 split into six dual-tournament groups. Defending champion Soma, Leta and Light entered at the Round of 16 on their Season 21 results. Flash, the Season 21 runner-up, withdrew with a wrist injury, and SnOw claimed his Round of 16 place through a wild-card qualifier.
 
-In the semifinals Rush beat Light 4–2, and Soulkey lost the first two games to Soma before winning four in a row, ending Soma's bid for a third consecutive title. The best-of-seven final between Rush and Soulkey is scheduled for 17 October 2026 at the Lotte World Ice Rink in Seoul.
+In the semifinals Rush beat Light 4–2, and Soulkey lost the first two games to Soma before winning four in a row, ending Soma's bid for a third consecutive title. Soulkey then beat Rush 4–3 in the final on 17 October 2026 at the Lotte World Ice Rink in Seoul. The series was level at 3–3 after six games before Soulkey took the decider on Attitude SE, giving him his fifth ASL title and his first since Season 19.
