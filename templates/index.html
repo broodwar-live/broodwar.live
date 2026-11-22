@@ -99,7 +99,7 @@
     </section>
     <section class="dash-card" aria-labelledby="h-matches">
       <div class="dash-card-head"><h2 id="h-matches">{{ t.matches }}</h2><a href="{{ lp }}/matches/" class="dash-more">{{ t.view_all }} &rarr;</a></div>
-      <div id="recent-matches" class="p-4" data-api="{{ config.extra.api_base_url }}" aria-live="polite" aria-busy="true"></div>
+      <div id="recent-matches" class="p-4" data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}" data-t-empty="{{ t.match_empty }}" data-t-error="{{ t.elo_error }}" data-t-source="{{ t.match_source }}" aria-live="polite" aria-busy="true"></div>
     </section>
     {% endif %}
 

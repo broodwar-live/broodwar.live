@@ -3,6 +3,23 @@
 
 window.BwApi = {
   /**
+   * Escape text for use in innerHTML. API data (player names, tournament
+   * titles) comes from Liquipedia and must never be inserted as markup.
+   */
+  esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, c => (
+      {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]
+    ))
+  },
+
+  /**
+   * Only http(s) URLs may become links.
+   */
+  safeUrl(value) {
+    return /^https?:\/\//i.test(String(value || "")) ? String(value) : ""
+  },
+
+  /**
    * Fetch JSON from the API with retry logic.
    * @param {string} url - Full API URL
    * @param {object} opts - Options: { retries: 2, retryDelay: 1000 }

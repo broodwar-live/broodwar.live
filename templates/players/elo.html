@@ -1,0 +1,13 @@
+{#- Elo rating from the API (api.broodwar.live). Rendered only while config.extra.api_enabled
+    is true and the player has a Liquipedia page, which is how the API identifies players.
+    The section stays hidden until player-elo.js has a rating to show, so a player the API
+    does not know, or an API outage, leaves the page exactly as authored. -#}
+<section class="mt-10" aria-labelledby="player-elo" id="player-elo-section" hidden
+  data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}"
+  data-lp-page="{{ e.liquipedia | replace(from='https://liquipedia.net/starcraft/', to='') }}"
+  data-t-current="{{ t.elo_current }}" data-t-peak="{{ t.elo_peak }}" data-t-games="{{ t.elo_games }}"
+  data-t-chart="{{ t.elo_chart_label }}" data-t-source="{{ t.elo_source }}" data-t-method="{{ t.elo_method }}">
+  <h2 id="player-elo" class="text-lg font-semibold mb-1 scroll-mt-24">{{ t.elo_title }}</h2>
+  <p class="text-xs text-base-content/70 mb-4">{{ t.elo_note }} <a href="{{ lp }}/rankings/" class="text-primary hover:underline">{{ t.rank_title }}</a></p>
+  <div data-elo-body></div>
+</section>
