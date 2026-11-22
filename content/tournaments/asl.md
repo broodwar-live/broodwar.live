@@ -14,11 +14,13 @@ verified = "2026-10-11"
 [[extra.seasons]]
 season = 22
 year = 2026
-status = "live"
-winner = ""
-runner_up = ""
-score = ""
-final_date = ""
+status = "completed"
+winner = "Soulkey"
+winner_slug = "soulkey"
+runner_up = "Rush"
+runner_up_slug = "rush"
+score = "4–3"
+final_date = "2026-10-17"
 prize_pool = "₩78,000,000"
 [[extra.seasons]]
 season = 21

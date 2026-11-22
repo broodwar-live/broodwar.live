@@ -28,6 +28,7 @@
   <meta name="description" content="{{ desc }}" />
   {% if has_url %}
   <link rel="canonical" href="{{ cur_url }}" />
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} — {{ config.extra.i18n[lang].news }}" href="{{ config.base_url }}{% if lang != config.default_language %}/{{ lang }}{% endif %}/atom.xml" />
   {# Hreflang alternates for multilingual SEO #}
   {% if lang == "en" %}
   <link rel="alternate" hreflang="en" href="{{ cur_url }}" />
