@@ -57,18 +57,58 @@
       </div>`
   }
 
+  // /matches: matchup filter (?matchup=TvZ) and "load more" paging. The home page
+  // widget shows the five latest series and has neither.
+  const PER_PAGE = isHome ? 5 : 50
+  const MATCHUPS = ["TvZ", "PvT", "ZvP", "TvT", "PvP", "ZvZ"]
+  const filter = document.getElementById("matches-filter")
+  const more = document.getElementById("matches-more")
+  const params = new URLSearchParams(window.location.search)
+  let matchup = MATCHUPS.indexOf(params.get("matchup")) === -1 ? "" : params.get("matchup")
+  let page = 1
+  let list = null
+
+  function url() {
+    const q = `per_page=${PER_PAGE}&page=${page}` + (matchup ? `&matchup=${matchup}` : "")
+    return `${api}/api/matches?${q}`
+  }
+
   async function load() {
+    mount.setAttribute("aria-busy", "true")
+    if (more) more.hidden = true
     try {
-      const limit = isHome ? 5 : 50
-      const json = await BwApi.fetchJson(`${api}/api/matches?per_page=${limit}`)
+      const json = await BwApi.fetchJson(url())
       const matches = json.data || []
-      mount.innerHTML = matches.length === 0
-        ? `<p class="text-sm text-base-content/60">${esc(d.tEmpty || "No matches recorded.")}</p>`
-        : `<div class="space-y-2">${matches.map(renderMatch).join("")}</div>`
+      if (page === 1) {
+        mount.innerHTML = matches.length === 0
+          ? `<p class="text-sm text-base-content/60">${esc(d.tEmpty || "No matches recorded.")}</p>`
+          : `<div class="space-y-2" data-match-list></div>`
+        list = mount.querySelector("[data-match-list]")
+      }
+      if (list) list.insertAdjacentHTML("beforeend", matches.map(renderMatch).join(""))
+      if (more) more.hidden = matches.length < PER_PAGE
     } catch (e) {
-      BwApi.showError(mount, esc(d.tError || "Could not load matches."), load)
+      if (page === 1) BwApi.showError(mount, esc(d.tError || "Could not load matches."), load)
+      else if (more) more.hidden = false
     }
     mount.setAttribute("aria-busy", "false")
+  }
+
+  if (filter) {
+    filter.value = matchup
+    filter.addEventListener("change", function () {
+      matchup = filter.value
+      page = 1
+      history.replaceState(null, "", window.location.pathname + (matchup ? "?matchup=" + matchup : ""))
+      load()
+    })
+    filter.closest("form").hidden = false
+  }
+  if (more) {
+    more.addEventListener("click", function () {
+      page += 1
+      load()
+    })
   }
 
   load()
