@@ -11,6 +11,16 @@
   const RACE_CLASS = {terran: "text-race-terran", protoss: "text-race-protoss", zerg: "text-race-zerg"}
   const RACE_LETTER = {terran: "T", protoss: "P", zerg: "Z", random: "R"}
 
+  // Scene from ?scene=, default Korea. Marks the active link in the switch.
+  const SCENES = ["korea", "international"]
+  const requested = new URLSearchParams(window.location.search).get("scene")
+  const scene = SCENES.indexOf(requested) === -1 ? "korea" : requested
+  Array.prototype.forEach.call(document.querySelectorAll("#rankings-scenes [data-scene]"), function (a) {
+    const active = a.dataset.scene === scene
+    a.classList.toggle("btn-primary", active)
+    if (active) a.setAttribute("aria-current", "true")
+  })
+
   function norm(title) {
     let t = title || ""
     try { t = decodeURIComponent(t) } catch (e) { /* keep as written */ }
@@ -65,7 +75,7 @@
   async function load() {
     mount.setAttribute("aria-busy", "true")
     try {
-      const json = await BwApi.fetchJson(`${api}/api/rankings?per_page=200`)
+      const json = await BwApi.fetchJson(`${api}/api/rankings?per_page=200&scene=${scene}`)
       const rows = json.data || []
       if (rows.length === 0) {
         mount.innerHTML = notes(json.meta) + `<p class="text-sm text-base-content/60">${esc(d.tEmpty)}</p>`

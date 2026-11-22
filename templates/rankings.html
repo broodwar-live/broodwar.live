@@ -18,6 +18,14 @@
     {{ p.extra.liquipedia | replace(from="https://liquipedia.net/starcraft/", to="") | json_encode | safe }}:{{ p.path | json_encode | safe }}
     {%- endif -%}{%- endfor -%}
   }</script>
+  {#- Scene switch: plain links, so each scene has its own URL (?scene=international). -#}
+  <nav class="mb-4" aria-label="{{ t.rank_scene }}">
+    <div class="join" id="rankings-scenes">
+      <a href="?scene=korea" data-scene="korea" class="btn btn-sm join-item">{{ t.rank_scene_korea }}</a>
+      <a href="?scene=international" data-scene="international" class="btn btn-sm join-item">{{ t.rank_scene_international }}</a>
+    </div>
+    <p class="text-xs text-base-content/70 mt-2">{{ t.rank_scene_note }}</p>
+  </nav>
   <div id="rankings-app" data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}" aria-live="polite" aria-busy="true"
     data-t-rank="{{ t.rank_col_rank }}" data-t-player="{{ t.player_id }}" data-t-race="{{ t.player_race }}"
     data-t-rating="{{ t.elo_rating }}" data-t-games="{{ t.elo_games }}" data-t-last="{{ t.rank_col_last }}"
