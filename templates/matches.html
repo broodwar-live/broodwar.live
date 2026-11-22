@@ -5,8 +5,10 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
   <h1 class="text-2xl font-display mb-6">{{ section.title }}</h1>
   {% if config.extra.api_enabled %}
-  <div id="matches-app" data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}" aria-live="polite" aria-busy="true">
-    <p class="text-sm text-base-content/30">Loading matches...</p>
+  {% set t = config.extra.i18n[lang] %}
+  <div id="matches-app" data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}" aria-live="polite" aria-busy="true"
+    data-t-empty="{{ t.match_empty }}" data-t-error="{{ t.elo_error }}" data-t-source="{{ t.match_source }}">
+    <p class="text-sm text-base-content/60">{{ t.elo_loading }}</p>
   </div>
   {% else %}
   {% include "partials/api-soon.html" %}

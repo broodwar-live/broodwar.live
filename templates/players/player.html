@@ -200,6 +200,8 @@
       </section>
       {% endif %}
 
+      {% if config.extra.api_enabled and e.liquipedia is defined %}{% include "players/elo.html" %}{% endif %}
+
       {% if recs | length > 0 %}{% include "players/playoff-record.html" %}{% endif %}
 
       {% if tls | length > 0 %}{% include "players/team-league-record.html" %}{% endif %}
@@ -267,4 +269,4 @@
 </div>
 {% endblock %}
 
-{% block scripts %}<script src="/js/table-sort.js" defer></script>{% endblock %}
+{% block scripts %}<script src="/js/table-sort.js" defer></script>{% if config.extra.api_enabled and page.extra.liquipedia is defined %}<script src="/js/player-elo.js" defer></script>{% endif %}{% endblock %}

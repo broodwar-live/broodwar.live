@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }}{% endblock %}
+
+{% block content %}
+{% set t = config.extra.i18n[lang] %}
+{% set lp = "" %}{% if lang != config.default_language %}{% set lp = "/" ~ lang %}{% endif %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="text-2xl font-display mb-2">{{ section.title }}</h1>
+  {% if section.description %}<p class="text-sm text-base-content/60 mb-6">{{ section.description }}</p>{% endif %}
+  {% if config.extra.api_enabled %}
+  {#- Liquipedia page (as written in each player's `liquipedia` URL) -> site path, so ranked
+      players link to their page here. rankings.js normalises the keys. -#}
+  {%- set psec = get_section(path="players/_index.md", lang=lang) -%}
+  <script type="application/json" id="rankings-players">{
+    {%- set_global first = true -%}
+    {%- for p in psec.pages -%}{%- if p.extra.liquipedia is defined -%}
+    {%- if not first %},{% endif -%}{%- set_global first = false -%}
+    {{ p.extra.liquipedia | replace(from="https://liquipedia.net/starcraft/", to="") | json_encode | safe }}:{{ p.path | json_encode | safe }}
+    {%- endif -%}{%- endfor -%}
+  }</script>
+  <div id="rankings-app" data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}" aria-live="polite" aria-busy="true"
+    data-t-rank="{{ t.rank_col_rank }}" data-t-player="{{ t.player_id }}" data-t-race="{{ t.player_race }}"
+    data-t-rating="{{ t.elo_rating }}" data-t-games="{{ t.elo_games }}" data-t-last="{{ t.rank_col_last }}"
+    data-t-criteria="{{ t.rank_criteria }}" data-t-empty="{{ t.rank_empty }}" data-t-error="{{ t.elo_error }}"
+    data-t-retry="{{ t.elo_retry }}" data-t-source="{{ t.elo_source }}" data-t-method="{{ t.elo_method }}">
+    <p class="text-sm text-base-content/60">{{ t.elo_loading }}</p>
+  </div>
+  {% else %}
+  {% include "partials/api-soon.html" %}
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if config.extra.api_enabled %}
+<script src="/js/rankings.js" defer></script>
+{% endif %}
+{% endblock %}
