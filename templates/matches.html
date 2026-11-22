@@ -6,10 +6,20 @@
   <h1 class="text-2xl font-display mb-6">{{ section.title }}</h1>
   {% if config.extra.api_enabled %}
   {% set t = config.extra.i18n[lang] %}
+  {#- Hidden until matches.js enables it. -#}
+  <form class="mb-4" hidden onsubmit="return false">
+    <label class="text-xs text-base-content/70">{{ t.match_matchup }}
+      <select id="matches-filter" class="select select-sm ml-2 w-auto">
+        <option value="">{{ t.match_all_matchups }}</option>
+        {% for m in ["TvZ", "PvT", "ZvP", "TvT", "PvP", "ZvZ"] %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+      </select>
+    </label>
+  </form>
   <div id="matches-app" data-api="{{ config.extra.api_base_url }}" data-lang="{{ lang }}" aria-live="polite" aria-busy="true"
     data-t-empty="{{ t.match_empty }}" data-t-error="{{ t.elo_error }}" data-t-source="{{ t.match_source }}">
     <p class="text-sm text-base-content/60">{{ t.elo_loading }}</p>
   </div>
+  <button type="button" id="matches-more" class="btn btn-sm btn-ghost border-primary/25 text-primary mt-4" hidden>{{ t.match_more }}</button>
   {% else %}
   {% include "partials/api-soon.html" %}
   {% endif %}

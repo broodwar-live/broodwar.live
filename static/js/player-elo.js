@@ -98,6 +98,44 @@
     return `${method} <span>${text}</span>`
   }
 
+  // The ten most recent series, each linking to the Liquipedia revision it came from.
+  async function recentSeries(id) {
+    try {
+      const json = await BwApi.fetchJson(`${api}/api/players/${id}/matches?per_page=10`, {retries: 1})
+      const rows = (json.data || []).map(m => {
+        const isA = m.player_a && m.player_a.id === id
+        const opp = (isA ? m.player_b : m.player_a) || {}
+        const mine = isA ? m.score_a : m.score_b
+        const theirs = isA ? m.score_b : m.score_a
+        const won = m.winner_id === id
+        const srcUrl = BwApi.safeUrl(m.source && (m.source.revision_url || m.source.url))
+        const src = srcUrl
+          ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener nofollow" class="text-primary hover:underline">${esc(d.tMatchSource)}</a>`
+          : ""
+        const when = m.played_at ? new Date(m.played_at) : null
+        const day = when && !isNaN(when)
+          ? when.toLocaleDateString(d.lang === "ko" ? "ko-KR" : "en-GB", {year: "numeric", month: "short", day: "numeric"})
+          : ""
+        return `
+          <tr>
+            <td class="whitespace-nowrap text-base-content/70">${esc(day)}</td>
+            <td class="text-base-content/80">${esc(m.tournament ? m.tournament.name : "")}</td>
+            <td><span class="text-base-content/60">${esc(d.tVs)}</span> <span class="font-semibold">${esc(opp.name || "?")}</span></td>
+            <td class="font-stats font-semibold ${won ? "text-success" : "text-base-content/70"}">${esc(mine)}–${esc(theirs)}</td>
+            <td class="text-right text-xs">${src}</td>
+          </tr>`
+      })
+      if (rows.length === 0) return ""
+      return `
+        <h3 class="text-sm font-semibold mt-6 mb-2">${esc(d.tRecent)}</h3>
+        <div class="overflow-x-auto rounded-box border border-primary/10">
+          <table class="table table-sm w-full"><tbody>${rows.join("")}</tbody></table>
+        </div>`
+    } catch (e) {
+      return ""
+    }
+  }
+
   async function load() {
     const title = pageTitle(d.lpPage)
     if (!title) return
@@ -114,6 +152,7 @@
         ${tile(d.tGames, player.rated_games)}
       </dl>
       ${chart(points)}
+      ${await recentSeries(player.id)}
       <p class="text-[11px] text-base-content/60 mt-2">${attribution(meta)}</p>`
     section.hidden = false
   }
