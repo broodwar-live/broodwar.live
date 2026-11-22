@@ -44,7 +44,7 @@ matches = [
   { a = "Casy", a_slug = "casy", score_a = 2, b = "ZergMaN", b_slug = "zergman", score_b = 0 },
   { a = "YellOw", a_slug = "yellow", score_a = 2, b = "ShinHwA", score_b = 1 },
   { a = "Iris", a_slug = "iris", score_a = 1, b = "ChoJJa", b_slug = "chojja", score_b = 2 },
-  { a = "JJu", a_slug = "jju", score_a = 2, b = "YellOw[ArnC]", b_slug = "yellow-arnc", score_b = 1 },
+  { a = "JJu", a_slug = "jju", score_a = 2, b = "YellOw[ArnC]", b_slug = "yellow-arnc", score_b = 0 },
 ]
 [[extra.bracket]]
 round = "4강"
