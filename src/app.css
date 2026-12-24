@@ -750,7 +750,6 @@ html {
 .race-dot-terran { background: var(--color-race-terran); }
 .race-dot-protoss { background: var(--color-race-protoss); }
 .race-dot-zerg { background: var(--color-race-zerg); }
-=======
 /* === Replay analyzer chart series ===
    Categorical slots in fixed order (one per charted player); dark steps by
    default, lighter-surface steps for the light theme. */
