@@ -1,14 +1,19 @@
 🇺🇸 [English](README.md)
 
-<div align="center">
+<p align="center">
+  <a href="https://broodwar.live">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="broodwar.live: players, finals, builds and a sourced wiki" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
-<h1 align="center">
-  broodwar.live
-</h1>
+<div align="center">
 
 <p align="center">
   <em>스타크래프트: 브루드 워 경쟁전을 위한 커뮤니티 플랫폼.</em><br>
-  <em>선수. 빌드 오더. 대회. 위키. 리플레이 분석. 실시간 데이터는 준비 중.</em>
+  <em>선수. 빌드 오더. 대회. 위키. 리플레이 분석. Elo 랭킹.</em>
 </p>
 
 <p align="center">
@@ -41,23 +46,28 @@ Tailwind CSS + daisyUI로 스타일링하며, Cloudflare Pages에서 서비스�
 라이브 스트림, 밸런스 통계 같은 동적 기능은 작은 바닐라 JS 위젯이 별도의 JSON API
 [api.broodwar.live](https://github.com/broodwar-live/api.broodwar.live)를 호출하는 방식입니다.
 
-> **상태:** 초기 개발 단계입니다. API가 아직 배포되지 않아 API 기반 페이지는 "준비 중"으로
-> 표시됩니다 (`config.toml`의 `extra.api_enabled = false`).
+> **상태:** 초기 개발 단계입니다. API는 운영 중이며 경기, 랭킹, 밸런스 페이지에서 사용합니다
+> (`config.toml`의 `extra.api_enabled = true`). 라이브 스트림 추적은 아직 준비 중입니다.
+
+<p align="center">
+  <a href="https://broodwar.live/ko/"><img src=".github/assets/home.png" alt="최근 ASL 경기와 우승 순위가 있는 broodwar.live 홈 화면" width="760"></a>
+</p>
 
 ## 기능
 
 | 기능 | 상태 | 설명 |
 |------|------|------|
-| **선수** | 운영 중 | 프로 선수 150명의 프로필 (영어·한국어) |
+| **선수** | 운영 중 | 프로 선수 196명의 프로필 (영어·한국어) |
 | **빌드 오더** | 운영 중 | 모든 종족전의 빌드 오더 가이드 |
 | **대회** | 운영 중 | ASL, BSL, KSL, OSL, MSL, 프로리그(팀리그) 및 시즌 페이지 |
 | **위키** | 운영 중 | 유닛, 건물, 업그레이드, 기술, 맵, 메커니즘, 패치, 팀, 전략 |
 | **뉴스** | 운영 중 | 프로젝트 및 씬 소식 |
 | **검색** | 운영 중 | 사이트 전체 검색 (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) |
-| **경기** | API 필요 | 경기 결과 및 상대 전적 |
+| **경기** | 운영 중 | 경기 결과 및 상대 전적 |
+| **랭킹** | 운영 중 | 한국과 해외를 구분한 Elo 레이팅 |
 | **리플레이** | 운영 중 | 브라우저 내 `.rep` 분석(WASM): 빌드 오더, 시간대별 APM, 오프닝 — 업로드 없음 |
-| **라이브 스트림** | API 필요 | 한국 방송 추적, ASL/BSL 일정 |
-| **밸런스** | API 필요 | 맵·시대별 종족전 승률 |
+| **라이브 스트림** | 준비 중 | 한국 방송 추적, ASL/BSL 일정 |
+| **밸런스** | 운영 중 | 맵·시대별 종족전 승률 |
 
 ## 빠른 시작
 

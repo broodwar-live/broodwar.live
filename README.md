@@ -1,14 +1,19 @@
 🇰🇷 [한국어](README.ko.md)
 
-<div align="center">
+<p align="center">
+  <a href="https://broodwar.live">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="broodwar.live: players, finals, builds and a sourced wiki" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
-<h1 align="center">
-  broodwar.live
-</h1>
+<div align="center">
 
 <p align="center">
   <em>The community platform for StarCraft: Brood War competitive play.</em><br>
-  <em>Players. Build orders. Tournaments. Wiki. Replay analysis. Live data coming soon.</em>
+  <em>Players. Build orders. Tournaments. Wiki. Replay analysis. Elo rankings.</em>
 </p>
 
 <p align="center">
@@ -41,23 +46,28 @@ styled with Tailwind CSS + daisyUI, and served from Cloudflare Pages. Dynamic fe
 history, replay analysis, live streams, balance stats) call a separate JSON API,
 [api.broodwar.live](https://github.com/broodwar-live/api.broodwar.live), with small vanilla-JS widgets.
 
-> **Status:** early development. The API is not deployed yet, so API-backed pages show a
-> "coming soon" state (`extra.api_enabled = false` in `config.toml`).
+> **Status:** early development. The API is live, and matches, rankings and balance pages use it
+> (`extra.api_enabled = true` in `config.toml`). Live stream tracking is not running yet.
+
+<p align="center">
+  <a href="https://broodwar.live"><img src=".github/assets/home.png" alt="The broodwar.live home page with recent ASL matches and title leaders" width="760"></a>
+</p>
 
 ## Features
 
 | Feature | Status | Description |
 |---------|--------|-------------|
-| **Players** | Live | Profiles for 150 pro players, in English and Korean |
+| **Players** | Live | Profiles for 196 pro players, in English and Korean |
 | **Build Orders** | Live | Build order guides for every matchup |
 | **Tournaments** | Live | ASL, BSL, KSL, OSL, MSL, the Proleague (team league) and season pages |
 | **Wiki** | Live | Units, buildings, upgrades, abilities, maps, mechanics, patches, teams, strategies |
 | **News** | Live | Project and scene announcements |
 | **Search** | Live | Site-wide search (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) |
-| **Matches** | Needs API | Match results and head-to-head records |
+| **Matches** | Live | Match results and head-to-head records |
+| **Rankings** | Live | Elo ratings, separate for the Korean and international scenes |
 | **Replays** | Live | In-browser `.rep` analysis (WASM): build orders, APM over time, openings — nothing is uploaded |
-| **Live Streams** | Needs API | Korean stream tracking and ASL/BSL schedules |
-| **Balance** | Needs API | Matchup winrates by map and era |
+| **Live Streams** | Not running yet | Korean stream tracking and ASL/BSL schedules |
+| **Balance** | Live | Matchup winrates by map and era |
 
 ## Quick Start
 
