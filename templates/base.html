@@ -61,7 +61,7 @@
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" as="style" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ get_url(path='css/app.css', cachebust=true) }}" />
+  <link rel="stylesheet" href="/css/app.css?v={{ get_hash(path='css/app.css', sha_type=256, base64=false) | truncate(length=20, end='') }}" />
   {# JSON-LD: Organization + WebSite #}
   <script type="application/ld+json">
   {

@@ -23,7 +23,7 @@
 /favicon.svg
   Cache-Control: public, max-age=2592000
 
-# Replay parser: always referenced with a content-hash query (?h=...), so it
+# Replay parser: always referenced with a content-hash query (?v=...), so it
 # can be cached for good. Cloudflare joins repeated headers with a comma, so
 # keep each header in exactly one matching rule (an "application/wasm,
 # application/wasm" Content-Type breaks WebAssembly.instantiateStreaming).
